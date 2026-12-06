@@ -26,7 +26,10 @@ jobs:
 
       - name: Unpack project ZIP
         run: unzip -q DaylightPlanner-source.zip -d source
-
+    
+      - name: Enable AndroidX
+        run: echo "android.useAndroidX=true" >> source/gradle.properties
+      
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
